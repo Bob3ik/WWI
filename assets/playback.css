@@ -1,0 +1,30 @@
+#player #seek::-webkit-slider-runnable-track{
+ --buffer-from:max(var(--fill),var(--buffer-start));
+ --buffer-to:max(var(--fill),var(--buffer-end));
+ background:linear-gradient(to right,#a184ff 0 var(--fill),var(--track) var(--fill) var(--buffer-from),
+  #888891 var(--buffer-from) var(--buffer-to),var(--track) var(--buffer-to));
+}
+#player #seek:disabled{opacity:.5;cursor:default}
+#watchEnd{position:absolute;inset:0;display:grid;place-items:center;z-index:3;padding:22px;background:#06050ddd}
+.end-card{width:min(550px,100%);background:#171523;border:1px solid #ffffff20;border-radius:20px;padding:clamp(20px,4vw,36px);text-align:center;box-shadow:0 12px 48px #0007}
+.end-card h2{margin:0 0 24px;font-size:clamp(20px,3vw,30px);letter-spacing:-.02em;overflow-wrap:anywhere}
+.end-card p{color:#d8d1e8;margin:0 0 10px}
+.rating-choices{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+#player .score-choice{min-width:0;background:#ffffff0b;border:1px solid #ffffff21;font-variant-numeric:tabular-nums}
+.rating-choices .score-choice{min-height:40px;border-radius:9px;border:1px solid var(--border);background:var(--soft);font-weight:650}
+#player .score-choice.filled,.rating-choices .score-choice.filled{background:hsl(var(--score-hue) 80% 58%);border-color:transparent;color:#161219}
+#watchEnd:not([hidden]){animation:player-fade .32s ease-out both}
+#watchEnd:not([hidden]) .end-card{animation:player-rise .35s ease-out both}
+@keyframes player-fade{from{opacity:0}to{opacity:1}}
+@keyframes player-rise{from{transform:translateY(12px)}to{transform:translateY(0)}}
+.no-animations *, .no-animations *::before, .no-animations *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+#player.mini-player .overlay{padding:9px 10px}
+#player.mini-player #playerHead{font-size:13px}
+#player.mini-player #controls>.line{gap:1px}
+#player.mini-player #controls button{min-width:32px}
+#player.mini-player #volume{max-width:56px}
+#player.mini-player #percent{display:none}
+.end-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
+#player .end-actions button{display:inline-flex;align-items:center;gap:8px;background:#ffffff12;padding-inline:12px}
+#player #watchAgain{background:#a68aff;color:#171123}
+.home-status{min-height:180px}

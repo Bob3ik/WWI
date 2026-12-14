@@ -1,0 +1,6 @@
+:root:not(.dark) .tile :is(.tile-actions,.tile-footer) .square{
+ color:#202032;background:#fff;border-color:#35354d40;box-shadow:0 1px 5px #0004;
+}
+:root:not(.dark) .tile :is(.tile-actions,.tile-footer) .square:is(.saved,:hover){
+ color:var(--accent);background:var(--tint);
+}

@@ -1,0 +1,17 @@
+WWI | Watch without interruptions
+
+Catalog metadata and artwork are loaded online.
+https://v3-cinemeta.strem.io/manifest.json
+https://cinemeta-catalogs.strem.io/
+https://images.metahub.space/
+https://www.wikidata.org/
+https://ru.wikipedia.org/
+
+IMDb user ratings from the official non-commercial dataset, title.ratings.tsv.gz.
+https://developer.imdb.com/non-commercial-datasets/
+https://datasets.imdbws.com/title.ratings.tsv.gz
+
+Release index and publisher sources
+https://torrentio.strem.fun/configure
+https://video.blender.org/c/blender_open_movies/videos
+https://archive.org/details/feature_films

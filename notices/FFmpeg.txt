@@ -1,0 +1,16 @@
+WWI downloads FFmpeg and ffprobe from upstream packages and runs them as separate programs.
+
+FFmpeg 9.0.2 Essentials Build (Gyan), distributed by imageio-ffmpeg 0.8.2.
+https://pypi.org/project/imageio-ffmpeg/0.8.2/
+https://www.gyan.dev/ffmpeg/builds/
+https://github.com/GyanD/codexffmpeg/releases/tag/9.0.2
+https://github.com/FFmpeg/FFmpeg/tree/n9.0.2
+
+ffprobe 2023-02-13 git 2296078397 Essentials Build (Gyan), distributed by @ffprobe-installer/win32-x64 5.1.0.
+https://www.npmjs.com/package/@ffprobe-installer/win32-x64/v/5.1.0
+https://github.com/GyanD/codexffmpeg
+https://github.com/FFmpeg/FFmpeg/commit/2296078397
+
+The FFmpeg programs are copyright the respective FFmpeg contributors and distributed under GPL version 3 or later.
+See GPL-3.0.txt for its terms. The upstream build documentation identifies the sources of the included dependencies.
+WWI does not modify these binaries.

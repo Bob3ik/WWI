@@ -1,0 +1,7 @@
+/.venv/
+/build/
+/dist/
+/media_tools/
+*.spec
+*.py[cod]
+__pycache__/

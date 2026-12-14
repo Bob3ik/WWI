@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WWI — Watch without interruptions</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="release.css"><link rel="stylesheet" href="profile.css"><link rel="stylesheet" href="playback.css"><link rel="stylesheet" href="themes.css"><link rel="stylesheet" href="contrast.css">
+<script defer src="icons.js"></script><script defer src="app.js"></script><script defer src="player.js"></script><script defer src="stream-player.js"></script>
+</head>
+<body>
+<svg class="icon-definitions" aria-hidden="true" width="0" height="0"><defs>
+ <filter id="pencil-icon" x="-14%" y="-14%" width="128%" height="128%">
+  <feTurbulence type="fractalNoise" baseFrequency=".17 .24" numOctaves="2" seed="14" result="grain"/>
+  <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.15" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+</defs></svg>
+<div id="shell">
+<aside>
+  <div id="profileNav"></div>
+  <nav id="nav"></nav>
+  <div class="spacer"></div><div id="bottom"></div>
+</aside>
+<main><header id="head"></header><div id="tools"></div><section id="scroll"><div id="content"></div></section></main>
+</div>
+<div id="menu" hidden></div>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="player" hidden tabindex="-1">
+  <video id="video" playsinline disablepictureinpicture preload="auto"></video>
+  <div id="playerHead" class="overlay"></div>
+  <div id="flash" hidden></div><div id="playError" hidden></div>
+  <div id="controls" class="overlay"></div>
+  <div id="watchEnd" hidden></div>
+</div>
+</body></html>

@@ -1,0 +1,145 @@
+/* Appearance controls */
+.icon-definitions{position:absolute;width:0;height:0;pointer-events:none}
+.gradient-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.gradient-controls{flex-wrap:wrap}
+.gradient-preview{height:20px;width:86px;border:1px solid var(--border);border-radius:4px;background:var(--user-gradient)}
+.gradient-color{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;color:var(--text);font-size:12px}
+.gradient-color input{width:37px;height:31px;border:1px solid var(--border);border-radius:5px;padding:2px;background:var(--bg);cursor:pointer}
+.gradient-color input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+:root[data-theme=chalk] :is(#shell,#player,#menu,#modal,#toast) svg{
+ filter:grayscale(1) url(#pencil-icon);
+ stroke-width:2;
+}
+
+/* Black board, graphite and cut paper */
+:root[data-theme=chalk]{
+ --ink:#f7f7f7;--text:#e2e2e2;--muted:#c0c0c0;--dim:#a5a5a5;
+ --bg:#0e0e0e;--side:#101010;--soft:#1d1d1d;--hover:#202020;
+ --line:#555;--border:#747474;--tint:#393939;--faint:#252525;
+ --accent:#fff;--solid:#f2f2f2;--accent-hover:#ddd;--ok:#fff;--warn:#eee;--bad:#fff;
+ --shadow:3px 4px 0 #000,0 13px 35px #000b;
+ --paper-edge:polygon(0 5%,8% 2%,19% 4%,30% 0,44% 3%,56% 1%,68% 4%,81% 1%,95% 3%,100% 11%,99% 94%,89% 98%,75% 96%,63% 100%,49% 97%,36% 99%,26% 96%,13% 100%,1% 96%);
+ --paper:repeating-linear-gradient(118deg,#fafafa 0 5px,#e8e8e8 6px,#fafafa 8px,#eee 11px);
+}
+:root[data-theme=chalk],:root[data-theme=chalk] body{
+ background:#0a0a0a url(chalkboard.jpg) center top / 730px auto repeat;
+}
+[data-theme=chalk] aside{
+ background:#030303;
+ box-shadow:inset -12px 0 24px #000;
+ border-right:2px solid #919191;border-radius:0 2px 6px 0;
+}
+[data-theme=chalk] .toolbar,[data-theme=chalk] .row,[data-theme=chalk] .setting{
+ border-bottom:1px dashed #626262;
+}
+[data-theme=chalk] .row:last-child{border-bottom-color:transparent}
+[data-theme=chalk] h1{
+ position:relative;z-index:0;isolation:isolate;
+ color:#0a0a0a;font-weight:900;letter-spacing:-.055em;font-style:oblique -3deg;
+ padding:3px 12px;line-height:1.04;
+}
+[data-theme=chalk] h1::before{
+ content:"";position:absolute;inset:-1px -3px -3px;z-index:-1;
+ background:var(--paper);clip-path:var(--paper-edge);transform:rotate(-1.6deg);
+}
+[data-theme=chalk] :is(.sectionTitle,.title h2,.tile h3,.modalHead h2,.profile-panel h2){
+ font-weight:800;letter-spacing:-.04em;
+}
+[data-theme=chalk] .sectionTitle{border-left:3px solid #e8e8e8;padding-left:9px}
+[data-theme=chalk] :is(.nav,.btn,.square,.chip,.option,.find,.toggle,.tile-footer .personal-rating,
+.profile-card,.top-slot,.avatar-drop,#bio,#nick,#menu,#modal,#toast){
+ border-radius:2px 6px 3px 5px;
+}
+[data-theme=chalk] :is(.nav.sel,.primary,.option.on,.tabs .on){
+ color:#101010;background:var(--paper);border-color:#f8f8f8;
+ box-shadow:2px 2px 0 #727272;
+}
+[data-theme=chalk] .nav.sel{clip-path:var(--paper-edge)}
+[data-theme=chalk] .nav.sel :is(svg,b),[data-theme=chalk] .primary svg{color:#161616}
+[data-theme=chalk] :is(.btn,.square,.option,.find,#bio,#nick){
+ border-style:solid;border-bottom-style:dashed;border-right-color:#a6a6a6;
+}
+[data-theme=chalk] .square.saved{color:#fff;background:#353535;border-color:#eee}
+[data-theme=chalk] .cover{
+ background:#e9e9e9;padding:5px;border:1px solid #eee;
+ border-radius:0;
+ clip-path:polygon(1% 2%,27% 0,48% 2%,74% 0,98% 1%,100% 36%,98% 63%,100% 98%,73% 100%,44% 98%,22% 100%,0 98%,2% 68%,0 39%);
+}
+[data-theme=chalk] .cover img{
+ inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);
+ clip-path:polygon(0 0,52% 1%,100% 0,99% 48%,100% 100%,46% 99%,0 100%,1% 45%);
+}
+[data-theme=chalk] .cover>svg{color:#323232}
+[data-theme=chalk] #profileNav .profile-nav{background:var(--paper);color:#141414;clip-path:var(--paper-edge)}
+[data-theme=chalk] #profileNav .profile-nav .default-avatar{background:#ddd;color:#111}
+[data-theme=chalk] .tile :is(.tile-actions,.tile-footer) .square{background:#121212;color:#fff;border-color:#aaa}
+[data-theme=chalk] .movie-score>span{color:#eee}
+[data-theme=chalk] :is(.bar i,.cover .bar i){
+ background:repeating-linear-gradient(137deg,#fff 0 1px,#aaa 1px 3px,#222 3px 4px);
+}
+[data-theme=chalk] .profile-card,[data-theme=chalk] #modal,[data-theme=chalk] .end-card{
+ background:#171717 url(chalkboard.jpg) center / 650px auto;
+ border:1px solid #9a9a9a;box-shadow:4px 5px 0 #000,5px 6px 0 #666;
+}
+[data-theme=chalk] #modal::backdrop{background:#0009}
+[data-theme=chalk] #toast{background:#202020}
+[data-theme=chalk] #toast :is(button,svg){color:#fff}
+[data-theme=chalk] .cover{box-shadow:2px 3px 0 #000}
+[data-theme=chalk] .cover::after{box-shadow:inset 0 0 0 1px #0003}
+[data-theme=chalk] .detail+.rating-choices{margin-top:16px}
+[data-theme=chalk] .rating-choices .score-choice,[data-theme=chalk] #player .score-choice{
+ border-radius:2px 5px 3px 1px;background:#151515;color:white;border:1px dashed #a4a4a4;
+}
+[data-theme=chalk] .rating-choices .score-choice.filled,[data-theme=chalk] #player .score-choice.filled{
+ color:white;text-shadow:0 1px 2px #000,0 -1px 2px #000;border-color:#eee;
+ background:repeating-linear-gradient(132deg,transparent 0 calc(var(--hatch-interval) - 1.25px),
+  rgb(255 255 255 / var(--hatch-opacity)) calc(var(--hatch-interval) - 1.25px) var(--hatch-interval)),#131313;
+}
+[data-theme=chalk] .rating-choices .score-choice[aria-pressed=true]:not([disabled]){
+ outline:1px solid #eee;outline-offset:2px;
+}
+[data-theme=chalk] :is(#watchEnd,.end-card p){color:#e2e2e2}
+[data-theme=chalk] #watchEnd{background:#000c}
+[data-theme=chalk] .end-card{border-radius:5px 2px 9px 3px}
+[data-theme=chalk] #player #watchAgain{background:var(--paper);color:#171717;border-radius:2px}
+[data-theme=chalk] #player input{--color:#fff;--track:#ffffff52}
+[data-theme=chalk] #player #seek::-webkit-slider-runnable-track{
+ background:linear-gradient(to right,#fff 0 var(--fill),var(--track) var(--fill) var(--buffer-from),#888 var(--buffer-from) var(--buffer-to),var(--track) var(--buffer-to));
+}
+[data-theme=chalk] #cc[aria-pressed=true]::after{background:white}
+
+/* White surface with user-selected gradient accents */
+:root{
+ --user-gradient:linear-gradient(112deg,var(--gradient-start,#6744df),var(--gradient-end,#e6408a));
+}
+:root[data-theme=gradient]{
+ --bg:#fff;--side:#fff;--soft:#f7f7fa;--hover:#fafafd;
+ --accent:color-mix(in srgb,var(--gradient-start) 46%,#171323);
+ --solid:var(--accent);--accent-hover:color-mix(in srgb,var(--gradient-end) 46%,#171323);
+ --tint:color-mix(in srgb,var(--gradient-start) 11%,white);
+ --faint:color-mix(in srgb,var(--gradient-end) 6%,white);
+ --line:#ececf1;--border:#e4e4eb;
+ --readable-gradient:linear-gradient(112deg,color-mix(in srgb,var(--gradient-start) 52%,#1b1425),color-mix(in srgb,var(--gradient-end) 52%,#1b1425));
+}
+[data-theme=gradient] #head{border-bottom:3px solid transparent;border-image:var(--user-gradient) 1}
+[data-theme=gradient] :is(.nav.sel,.tabs .on,.option.on){
+ background:linear-gradient(112deg,color-mix(in srgb,var(--gradient-start) 14%,white),color-mix(in srgb,var(--gradient-end) 14%,white));
+ color:var(--accent);
+}
+[data-theme=gradient] :is(.primary,.toggle.on,.bar i,.cover .bar i,.tile .saved){
+ background:var(--readable-gradient);color:white;
+}
+[data-theme=gradient] :is(.primary:hover,.tile .saved:hover){filter:brightness(.91)}
+[data-theme=gradient] :is(.bar i,.cover .bar i){background:var(--user-gradient)}
+[data-theme=gradient] .movie-score>span{color:var(--accent)}
+[data-theme=gradient] .rating-choices .score-choice.filled,[data-theme=gradient] #player .score-choice.filled{
+ background:color-mix(in srgb,color-mix(in srgb,var(--gradient-end) var(--score-stop),var(--gradient-start)) 52%,#1b1425);
+ color:white;
+}
+[data-theme=gradient] #player #seek::-webkit-slider-runnable-track{
+ background:linear-gradient(to right,var(--gradient-start),var(--gradient-end)) left / var(--fill) 100% no-repeat,
+  linear-gradient(to right,var(--track) 0 var(--buffer-from),#888891 var(--buffer-from) var(--buffer-to),var(--track) var(--buffer-to));
+}
+[data-theme=gradient] #player #seek{--color:var(--gradient-end)}
+[data-theme=gradient] #player #watchAgain{background:var(--readable-gradient);color:white}
